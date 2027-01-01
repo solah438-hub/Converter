@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.3.0
+
+- Return to the converter and type a new price to replace the previous amount. Your old amount stays visible until you edit it.
+- **Select amount on return** is on by default. You can turn it off under **Settings → Amount entry** independently of automatic keyboard opening.
+
 ## 1.2.2
 
 - The custom number pad now reopens when you return from the background with **Open keyboard on launch** enabled. Your entered amount stays in place.

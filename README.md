@@ -6,37 +6,63 @@
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-203F42?style=for-the-badge">
 </p>
 
-Type a price in Sri Lankan rupees and the rufiyaa total rolls into place above it. Tap a preset for a common amount or copy the formatted result to share it.
+<p align="center">
+  Enter a price in Sri Lankan rupees and see the total in Maldivian rufiyaa as you type.
+</p>
 
-**[Download the latest APK](https://github.com/solah438-hub/Converter/releases/latest/download/LKR-to-MVR.apk)** · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/solah438-hub/Converter/issues)
+<p align="center">
+  <a href="https://github.com/solah438-hub/Converter/releases/latest/download/LKR-to-MVR.apk"><strong>Download the latest APK</strong></a>
+  &nbsp; · &nbsp; <a href="CHANGELOG.md">Release notes</a>
+  &nbsp; · &nbsp; <a href="https://github.com/solah438-hub/Converter/issues">Report an issue</a>
+</p>
 
-<img align="right" width="230" src="docs/converter.png" alt="LKR to MVR showing 1,000 rupees converted to 46.18 rufiyaa in dark mode">
+<p align="center">
+  <a href="docs/converter.png"><img src="docs/converter.png" width="268" alt="Dark mode conversion screen showing 1,000 LKR as 46.18 MVR at the displayed rate"></a>
+  <br>
+  <sub>Dark mode · Tap the screenshot to enlarge</sub>
+</p>
 
-## On your first trip
+## Get started
 
-1. Open the APK on an Android 8.0 or newer device and confirm installation. Android may ask you to allow installs from your browser.
-2. Open **LKR to MVR** while online once to save a rate. The bottom of the screen shows its source, date and last successful check.
-3. Enter an amount or tap a shortcut. If you lose reception, the saved rate stays available. Tap refresh when you reconnect.
+1. **Install the APK** on Android 8.0 or later. Android may ask you to allow installs from your browser.
+2. **Open the app online once** to save a rate. Its source, date and last successful check appear at the bottom of the screen.
+3. **Enter a price** or tap a preset. Tap the copy icon beside the result to share the formatted MVR amount.
 
-| In Settings | Choose |
-| --- | --- |
-| Appearance | Dark, light or system colours |
-| Precision | 0, 2, 3 or 4 decimal places |
-| Keyboard | The custom number pad opens on launch with subtle haptics by default. With **Open keyboard on launch** enabled, it also reopens when you return from the background. Hold backspace to delete continuously. You can turn off haptics or switch to the system keyboard. |
-| Rates | Enable or disable daily background refresh |
-| App updates | Check GitHub, review release notes and download a signed update |
+### Comparing several prices?
 
-<br clear="right">
+Switch back to the converter and the previous amount is selected. Start typing to replace it, or tap within the amount to edit a single digit. Hold backspace to delete continuously.
 
-## Where the numbers come from
+## Settings
 
-[Frankfurter](https://api.frankfurter.dev/v2/rate/LKR/MVR) returns MVR per 1 LKR directly. If the request fails, [ExchangeRate-API](https://www.exchangerate-api.com/) supplies the [same pair](https://open.er-api.com/v6/latest/LKR). Both are reference rates. A bank, exchange counter or card issuer may apply a different rate or fee.
+Under **Settings → Amount entry**, all four switches are on by default.
 
-The app multiplies the entered amount by the rate using `BigDecimal`, then rounds once with `HALF_UP`. It rejects invalid, future-dated, excessively old or regressing quotes. WorkManager schedules network-connected refreshes roughly every 24 hours.
+| Switch | What it does |
+| :--- | :--- |
+| **Custom number pad** | Uses the themed keypad. Turn it off to use your Android keyboard. |
+| **Number pad haptics** | Adds subtle feedback to custom keys. |
+| **Open keyboard on launch** | Opens the keyboard at startup and reopens the custom pad when you return. |
+| **Select amount on return** | Selects the previous price so your next entry replaces it. |
 
-**Privacy** · Amounts stay on the device. Rate providers receive requests for the currency pair and GitHub receives release checks. No accounts, ads or analytics. Only tapping copy puts an amount on the clipboard.
+You can also choose a **dark, light or system theme**, display **0, 2, 3 or 4 decimal places**, and manage daily rate refreshes.
 
-## Build locally
+## Rates and offline use
+
+[Frankfurter](https://api.frankfurter.dev/v2/rate/LKR/MVR) supplies the number of MVR per LKR. [ExchangeRate-API](https://www.exchangerate-api.com/) provides the [fallback rate](https://open.er-api.com/v6/latest/LKR). Banks and exchange counters may use different rates or charge fees.
+
+- **Offline** · The last valid rate stays available. Tap refresh when you reconnect.
+- **Accuracy** · The app multiplies the LKR amount by the rate using `BigDecimal` and rounds once with `HALF_UP`. It rejects invalid, future-dated, excessively old or regressing quotes.
+- **Refreshes** · WorkManager schedules a refresh roughly every 24 hours when connected and daily updates are enabled.
+
+## Privacy and updates
+
+Amounts stay on your device. Rate providers receive requests for the currency pair and GitHub receives release checks. The app has no accounts, ads or analytics.
+
+Open **Settings → App updates** to review release notes and download an update. The app also checks GitHub on launch. It checks the APK size, GitHub’s SHA-256 digest when supplied, package ID, version and signing certificate. Android asks you to confirm installation.
+
+## Developer guide
+
+<details>
+<summary><strong>Build locally and explore the source</strong></summary>
 
 Use JDK 21 and Android SDK 36 with Build Tools 36.0.0. Set `ANDROID_HOME` to your SDK directory.
 
@@ -49,11 +75,15 @@ On Windows use `.\gradlew.bat`. Find the debug APK under `app/build/outputs/apk/
 | Source | Responsibility |
 | --- | --- |
 | [MainActivity](app/src/main/java/com/eclipsevault/lkrmvr/MainActivity.kt) and [Settings](app/src/main/java/com/eclipsevault/lkrmvr/Settings.kt) | Jetpack Compose, Material 3, editing and animation |
+| [Keypad](app/src/main/java/com/eclipsevault/lkrmvr/Keypad.kt) | Custom number pad, haptics and repeat deletion |
 | [Money](app/src/main/java/com/eclipsevault/lkrmvr/Money.kt) | Quote validation, grouping and decimal arithmetic |
 | [Rates](app/src/main/java/com/eclipsevault/lkrmvr/Rates.kt) | OkHttp, DataStore and WorkManager |
 | [Updates](app/src/main/java/com/eclipsevault/lkrmvr/Updates.kt) | ViewModel, StateFlow, version checks and verified downloads |
 
-## Publishing an update
+</details>
+
+<details>
+<summary><strong>Publish a signed update</strong></summary>
 
 Keep the original signing key and password backed up securely outside Git. Release signing uses `.private/release.p12` with alias `converter` and the password in `.private/password`. Without them the release build is unsigned.
 
@@ -61,4 +91,6 @@ Keep the original signing key and password backed up securely outside Git. Relea
 2. Run `./gradlew :app:testDebugUnitTest :app:assembleRelease`. Verify the signature with `apksigner verify --verbose app/build/outputs/apk/release/app-release.apk`.
 3. Publish a stable GitHub release tagged `vMAJOR.MINOR.PATCH` matching the app version. Mark it latest and attach exactly one signed APK named `LKR-to-MVR.apk`.
 
-On launch the app checks the latest stable release. Downloads start on request. The app checks size, GitHub’s SHA-256 digest when supplied, package ID, version and signing certificate. Android asks for permission and final confirmation. Debug installations use a different certificate and cannot accept production updates.
+Debug builds use a different certificate and cannot accept production updates.
+
+</details>

@@ -28,11 +28,14 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             Choice(listOf("Dark","Light","System"), p[themeKey] ?: "Dark") { model.save(themeKey, it) }
             Text("MVR decimal places")
             Choice(listOf("0","2","3","4"), (p[decimals] ?: 2).toString()) { model.save(decimals, it.toInt()) }
+        }
+        Group("Amount entry") {
             Toggle("Custom number pad", p[customKeypad] != false) { model.save(customKeypad, it) }
             AnimatedVisibility(visible = p[customKeypad] != false) {
                 Toggle("Number pad haptics", p[keypadHaptics] != false) { model.save(keypadHaptics, it) }
             }
             Toggle("Open keyboard on launch", p[keyboard] != false) { model.save(keyboard, it) }
+            Toggle("Select amount on return", p[selectOnReturn] != false) { model.save(selectOnReturn, it) }
         }
         Group("Exchange rate") {
             Toggle("Daily background refresh", p[daily] != false) { model.save(daily, it) }
@@ -45,8 +48,8 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             Button(onClick = update, modifier = Modifier.fillMaxWidth()) {
                 Text(if (stage == Stage.Available) "Update available" else "App updates")
             }
-            Text("What’s new in 1.2.2", fontWeight = FontWeight.SemiBold)
-            Text("With Open keyboard on launch enabled, the custom number pad also reopens when you return to the converter.", color = muted)
+            Text("What’s new in 1.3.0", fontWeight = FontWeight.SemiBold)
+            Text("Return to the converter and type a new price to replace the selected amount.", color = muted)
         }
     }
 }

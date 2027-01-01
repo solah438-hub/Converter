@@ -97,8 +97,11 @@ fun App(model: ConverterModel, p: Preferences, returning: Boolean, consumeReturn
     var focusOnOpen by rememberSaveable { mutableStateOf(p[keyboard] != false) }
     LaunchedEffect(returning) {
         if (returning) {
-            if (!settings && !updates && p[keyboard] != false && p[customKeypad] != false) {
-                focusOnOpen = true
+            if (!settings && !updates) {
+                if (p[selectOnReturn] != false && value.text.isNotEmpty()) {
+                    value = TextFieldValue(value.text, TextRange(0, value.text.length))
+                }
+                if (p[keyboard] != false && p[customKeypad] != false) focusOnOpen = true
             }
             consumeReturn()
         }
