@@ -22,7 +22,7 @@ Type a price in Sri Lankan rupees and the rufiyaa total rolls into place above i
 | --- | --- |
 | Appearance | Dark, light or system colours |
 | Precision | 0, 2, 3 or 4 decimal places |
-| Keyboard | Open automatically on launch |
+| Keyboard | Use the system keyboard or switch on the animated custom number pad. Either can open on launch. |
 | Rates | Enable or disable daily background refresh |
 | App updates | Check GitHub, review release notes and download a signed update |
 

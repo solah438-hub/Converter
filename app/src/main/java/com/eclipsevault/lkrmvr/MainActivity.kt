@@ -94,7 +94,7 @@ fun App(model: ConverterModel, p: Preferences) {
                 (fadeOut() + slideOutHorizontally { -dir * it / 6 })
         }) {
             if (it) PreferencesScreen(p, model, { settings = false }, { updates = true })
-            else Converter(p, model, value, { v -> value = v }, focusOnOpen, { focusOnOpen = false },
+            else Converter(p, model, { value }, { v -> value = v }, focusOnOpen, { focusOnOpen = false },
                 { settings = true }, stage, { updates = true })
         }
         if (updates) UpdateSheet(model, stage) { updates = false }
@@ -102,8 +102,9 @@ fun App(model: ConverterModel, p: Preferences) {
 }
 
 @Composable
-fun Converter(p: Preferences, model: ConverterModel, value: TextFieldValue, edit: (TextFieldValue) -> Unit,
+fun Converter(p: Preferences, model: ConverterModel, read: () -> TextFieldValue, edit: (TextFieldValue) -> Unit,
               auto: Boolean, focused: () -> Unit, settings: () -> Unit, stage: Stage, update: () -> Unit) {
+    val value = read()
     val busy by model.busy.collectAsState()
     val quote = p[rate]?.toBigDecimalOrNull()
     val places = p[decimals] ?: 2
@@ -112,13 +113,19 @@ fun Converter(p: Preferences, model: ConverterModel, value: TextFieldValue, edit
     val focus = remember { FocusRequester() }
     val host = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val custom = p[customKeypad] == true
+    var inputFocused by remember { mutableStateOf(false) }
+    val padOpen = custom && inputFocused
+    val manager = LocalFocusManager.current
+    BackHandler(padOpen) { manager.clearFocus() }
     val entrance = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         if (auto) { focus.requestFocus(); focused() }
         entrance.animateTo(1f, tween(300))
     }
+    KeypadLayout(padOpen, read, edit, { manager.clearFocus() }) {
     BoxWithConstraints(Modifier.widthIn(max = 580.dp).fillMaxSize()) {
-        val compact = maxHeight < 500.dp
+        val compact = padOpen || maxHeight < 500.dp
         val tiny = maxHeight < 290.dp
         val height = maxHeight
         Column(Modifier.fillMaxWidth().graphicsLayer {
@@ -145,7 +152,9 @@ fun Converter(p: Preferences, model: ConverterModel, value: TextFieldValue, edit
             }
             Rolling(result, compact)
             Spacer(Modifier.height(if (compact) 12.dp else 36.dp))
-            Amount(value, edit, focus, compact)
+            KeyboardMode(custom) {
+                Amount(value, edit, focus, compact, custom) { inputFocused = it }
+            }
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("100","500","1000","2000","5000","10000").forEach { n ->
                     Surface(onClick = { edit(TextFieldValue(n, TextRange(n.length))) }, shape = CircleShape,
@@ -158,6 +167,7 @@ fun Converter(p: Preferences, model: ConverterModel, value: TextFieldValue, edit
             RateInfo(p, busy, model::refresh)
         }
         SnackbarHost(host, Modifier.align(Alignment.BottomCenter))
+    }
     }
 }
 
@@ -194,13 +204,14 @@ private fun Rolling(result: String, compact: Boolean) {
 }
 
 @Composable
-private fun Amount(v: TextFieldValue, edit: (TextFieldValue) -> Unit, focus: FocusRequester, compact: Boolean) {
+private fun Amount(v: TextFieldValue, edit: (TextFieldValue) -> Unit, focus: FocusRequester, compact: Boolean,
+                   custom: Boolean, onFocus: (Boolean) -> Unit) {
     var active by remember { mutableStateOf(false) }
     val border by animateColorAsState(if (active) palette.primary else Color.Transparent)
     val shape = RoundedCornerShape(26.dp)
     val keyboardController = LocalSoftwareKeyboardController.current
     Column(Modifier.fillMaxWidth().background(palette.surface, shape).border(1.5.dp, border, shape)
-        .clip(shape).clickable { focus.requestFocus(); keyboardController?.show() }
+        .clip(shape).clickable { focus.requestFocus(); if (!custom) keyboardController?.show() }
         .padding(horizontal = 20.dp, vertical = if (compact) 10.dp else 20.dp)) {
         Text("SRI LANKAN RUPEES", color = muted, fontSize = 12.sp, letterSpacing = 1.3.sp)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -208,7 +219,7 @@ private fun Amount(v: TextFieldValue, edit: (TextFieldValue) -> Unit, focus: Foc
             BasicTextField(v, { next ->
                 val raw = next.text.replace(",", if (next.text.matches(Regex("[0-9]*,[0-9]{0,2}"))) "." else "")
                 if (validAmount.matches(raw)) edit(if (raw == next.text) next else TextFieldValue(raw, TextRange(raw.length)))
-            }, Modifier.weight(1f).padding(start = 8.dp).focusRequester(focus).onFocusChanged { active = it.isFocused }
+            }, Modifier.weight(1f).padding(start = 8.dp).focusRequester(focus).onFocusChanged { active = it.isFocused; onFocus(active) }
                 .semantics { contentDescription = "Amount in LKR" },
                 textStyle = TextStyle(color = palette.onSurface, fontSize = if (v.text.length > 9) 22.sp else 34.sp,
                     textAlign = androidx.compose.ui.text.style.TextAlign.End, fontWeight = FontWeight.Medium),

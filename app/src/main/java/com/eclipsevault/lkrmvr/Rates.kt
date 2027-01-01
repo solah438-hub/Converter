@@ -17,6 +17,7 @@ import okhttp3.*
 val Context.store by preferencesDataStore("converter")
 val themeKey = stringPreferencesKey("theme")
 val decimals = intPreferencesKey("precision")
+val customKeypad = booleanPreferencesKey("customKeypad")
 val keyboard = booleanPreferencesKey("keyboard")
 val daily = booleanPreferencesKey("daily")
 val rate = stringPreferencesKey("rate")

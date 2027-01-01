@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.1.0
+
+- Enable **Settings → Custom number pad** for animated keys that match your theme. The system keyboard stays on by default.
+- Use decimal, double zero, backspace and clear. Tap the checkmark or press Back to dismiss.
+
 ## 1.0.0
 
 - Convert Sri Lankan rupees to Maldivian rufiyaa as you type.
