@@ -22,7 +22,7 @@ Type a price in Sri Lankan rupees and the rufiyaa total rolls into place above i
 | --- | --- |
 | Appearance | Dark, light or system colours |
 | Precision | 0, 2, 3 or 4 decimal places |
-| Keyboard | The custom number pad opens on launch with subtle haptics by default. You can disable automatic opening in Settings. Hold backspace to delete continuously. You can turn off haptics or switch to the system keyboard. |
+| Keyboard | The custom number pad opens on launch with subtle haptics by default. With **Open keyboard on launch** enabled, it also reopens when you return from the background. Hold backspace to delete continuously. You can turn off haptics or switch to the system keyboard. |
 | Rates | Enable or disable daily background refresh |
 | App updates | Check GitHub, review release notes and download a signed update |
 

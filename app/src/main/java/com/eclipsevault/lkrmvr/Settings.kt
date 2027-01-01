@@ -45,8 +45,8 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             Button(onClick = update, modifier = Modifier.fillMaxWidth()) {
                 Text(if (stage == Stage.Available) "Update available" else "App updates")
             }
-            Text("What’s new in 1.2.1", fontWeight = FontWeight.SemiBold)
-            Text("The number pad now opens on launch by default. You can turn this off above.", color = muted)
+            Text("What’s new in 1.2.2", fontWeight = FontWeight.SemiBold)
+            Text("With Open keyboard on launch enabled, the custom number pad also reopens when you return to the converter.", color = muted)
         }
     }
 }

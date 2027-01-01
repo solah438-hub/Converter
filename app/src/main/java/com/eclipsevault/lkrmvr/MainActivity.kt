@@ -37,8 +37,17 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val model by viewModels<ConverterModel>()
+    private var returning by mutableStateOf(false)
+
+    override fun onRestart() {
+        super.onRestart()
+        returning = true
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Restoring a background process after Android reclaimed it skips onRestart.
+        returning = savedInstanceState != null && lastNonConfigurationInstance == null
         enableEdgeToEdge()
         setContent {
             val prefs by model.prefs.collectAsState()
@@ -69,7 +78,7 @@ class MainActivity : ComponentActivity() {
             val accent by animateColorAsState(colors.primary)
             MaterialTheme(colorScheme = colors.copy(primary = accent, background = bg)) {
                 Surface(Modifier.fillMaxSize(), color = bg, contentColor = colors.onSurface) {
-                    App(model, p)
+                    App(model, p, returning) { returning = false }
                 }
             }
         }
@@ -80,12 +89,20 @@ val palette @Composable get() = MaterialTheme.colorScheme
 val muted @Composable get() = palette.onSurfaceVariant
 
 @Composable
-fun App(model: ConverterModel, p: Preferences) {
+fun App(model: ConverterModel, p: Preferences, returning: Boolean, consumeReturn: () -> Unit) {
     var settings by rememberSaveable { mutableStateOf(false) }
     var updates by rememberSaveable { mutableStateOf(false) }
     val stage by model.stage.collectAsState()
     var value by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     var focusOnOpen by rememberSaveable { mutableStateOf(p[keyboard] != false) }
+    LaunchedEffect(returning) {
+        if (returning) {
+            if (!settings && !updates && p[keyboard] != false && p[customKeypad] != false) {
+                focusOnOpen = true
+            }
+            consumeReturn()
+        }
+    }
     BackHandler(settings) { settings = false }
     Box(Modifier.safeDrawingPadding().fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         AnimatedContent(settings, transitionSpec = {
@@ -119,8 +136,10 @@ fun Converter(p: Preferences, model: ConverterModel, read: () -> TextFieldValue,
     val manager = LocalFocusManager.current
     BackHandler(padOpen) { manager.clearFocus() }
     val entrance = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(auto) {
         if (auto) { focus.requestFocus(); focused() }
+    }
+    LaunchedEffect(Unit) {
         entrance.animateTo(1f, tween(300))
     }
     KeypadLayout(padOpen, p[keypadHaptics] != false, read, edit, { manager.clearFocus() }) {

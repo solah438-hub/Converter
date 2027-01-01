@@ -9,8 +9,8 @@ android {
         applicationId = namespace
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.2.1"
+        versionCode = 5
+        versionName = "1.2.2"
     }
     buildFeatures { compose = true; buildConfig = true }
     val key = rootProject.file(".private/release.p12")

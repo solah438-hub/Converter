@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.2.2
+
+- The custom number pad now reopens when you return from the background with **Open keyboard on launch** enabled. Your entered amount stays in place.
+
 ## 1.2.1
 
 - The keyboard opens automatically on launch by default, so you can enter a price immediately. If you previously turned this setting off, it stays off.
