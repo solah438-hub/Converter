@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<defs>
+<linearGradient id="sea"><stop stop-color="#0c1519"/><stop offset="1" stop-color="#133638"/></linearGradient>
+<pattern id="waves" width="160" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 Q40 -8 80 11 T160 11" fill="none" stroke="#70e4c5" opacity=".22" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="320" fill="url(#sea)" rx="34"/>
+<circle cx="976" cy="160" r="150" fill="url(#waves)"/>
+<circle cx="976" cy="160" r="106" fill="#0D2329"/>
+<g transform="translate(814,-2) scale(3)" fill="none" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M29 54 Q29 39 44 39 H71 L61 29 M71 39 L61 49" stroke="#66e6c5"/>
+<path d="M79 54 Q79 69 64 69 H37 L47 79 M37 69 L47 59" stroke="#ffe1a3"/></g>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="72" y="80" fill="#9dbebc" font-size="20" font-weight="600" letter-spacing="5">ANDROID  /  AHMED SOLAH</text>
+<text x="66" y="187" font-size="100" font-weight="700" fill="#ffe1a3">LKR<tspan fill="#f5faf9" font-weight="400"> to </tspan><tspan fill="#70e4c5">MVR</tspan></text>
+<text x="72" y="249" font-size="32" fill="#f5faf9">See Sri Lankan prices in Maldivian rufiyaa.</text>
+</g></svg>
