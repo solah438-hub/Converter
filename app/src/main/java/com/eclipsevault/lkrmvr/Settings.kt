@@ -32,7 +32,7 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             AnimatedVisibility(visible = p[customKeypad] != false) {
                 Toggle("Number pad haptics", p[keypadHaptics] != false) { model.save(keypadHaptics, it) }
             }
-            Toggle("Open keyboard on launch", p[keyboard] == true) { model.save(keyboard, it) }
+            Toggle("Open keyboard on launch", p[keyboard] != false) { model.save(keyboard, it) }
         }
         Group("Exchange rate") {
             Toggle("Daily background refresh", p[daily] != false) { model.save(daily, it) }
@@ -45,8 +45,8 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             Button(onClick = update, modifier = Modifier.fillMaxWidth()) {
                 Text(if (stage == Stage.Available) "Update available" else "App updates")
             }
-            Text("What’s new in 1.2.0", fontWeight = FontWeight.SemiBold)
-            Text("Hold backspace to delete continuously. Turn off Number pad haptics here to stop vibration.", color = muted)
+            Text("What’s new in 1.2.1", fontWeight = FontWeight.SemiBold)
+            Text("The number pad now opens on launch by default. You can turn this off above.", color = muted)
         }
     }
 }

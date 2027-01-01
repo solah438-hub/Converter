@@ -85,7 +85,7 @@ fun App(model: ConverterModel, p: Preferences) {
     var updates by rememberSaveable { mutableStateOf(false) }
     val stage by model.stage.collectAsState()
     var value by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
-    var focusOnOpen by rememberSaveable { mutableStateOf(p[keyboard] == true) }
+    var focusOnOpen by rememberSaveable { mutableStateOf(p[keyboard] != false) }
     BackHandler(settings) { settings = false }
     Box(Modifier.safeDrawingPadding().fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         AnimatedContent(settings, transitionSpec = {

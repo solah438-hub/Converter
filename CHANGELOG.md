@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.2.1
+
+- The keyboard opens automatically on launch by default, so you can enter a price immediately. If you previously turned this setting off, it stays off.
+
 ## 1.2.0
 
 - The custom number pad is now on by default. Your saved keyboard choice is preserved.
