@@ -10,6 +10,8 @@ Type a price in Sri Lankan rupees and the rufiyaa total rolls into place above i
 
 **[Download the latest APK](https://github.com/solah438-hub/Converter/releases/latest/download/LKR-to-MVR.apk)** · [Release notes](CHANGELOG.md) · [Report an issue](https://github.com/solah438-hub/Converter/issues)
 
+<img align="right" width="230" src="docs/converter.png" alt="LKR to MVR showing 1,000 rupees converted to 46.18 rufiyaa in dark mode">
+
 ## On your first trip
 
 1. Open the APK on an Android 8.0 or newer device and confirm installation. Android may ask you to allow installs from your browser.
@@ -23,6 +25,8 @@ Type a price in Sri Lankan rupees and the rufiyaa total rolls into place above i
 | Keyboard | Open automatically on launch |
 | Rates | Enable or disable daily background refresh |
 | App updates | Check GitHub, review release notes and download a signed update |
+
+<br clear="right">
 
 ## Where the numbers come from
 
