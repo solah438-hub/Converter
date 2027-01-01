@@ -18,7 +18,11 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.*
+import android.view.HapticFeedbackConstants
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalViewConfiguration
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
 
 // Keep native cursor and selection handling while suppressing the system IME.
 @OptIn(ExperimentalComposeUiApi::class)
@@ -42,7 +46,7 @@ private fun TextFieldValue.applyKey(key: String): TextFieldValue {
 }
 
 @Composable
-fun KeypadLayout(open: Boolean, read: () -> TextFieldValue, edit: (TextFieldValue) -> Unit,
+fun KeypadLayout(open: Boolean, haptics: Boolean, read: () -> TextFieldValue, edit: (TextFieldValue) -> Unit,
                  dismiss: () -> Unit, content: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val side = maxHeight < 470.dp && maxWidth >= 540.dp
@@ -57,8 +61,16 @@ fun KeypadLayout(open: Boolean, read: () -> TextFieldValue, edit: (TextFieldValu
             val bounds = if (side) Modifier.width(panel).fillMaxHeight()
                 else Modifier.widthIn(max = 580.dp).fillMaxWidth().height(panel)
             Row(bounds.padding(horizontal = 14.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val press: (String) -> Unit = { key ->
-                    if (key == "Done") dismiss() else edit(read().applyKey(key))
+                val view = LocalView.current
+                val press: (String) -> Boolean = { key ->
+                    val before = read()
+                    val after = if (key == "Done") before else before.applyKey(key)
+                    val accepted = open && (key == "Done" || after != before)
+                    if (accepted) {
+                        if (haptics) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                        if (key == "Done") dismiss() else edit(after)
+                    }
+                    accepted
                 }
                 listOf(listOf("1","4","7","."), listOf("2","5","8","0"),
                     listOf("3","6","9","00"), listOf("⌫","C","Done")).forEach { keys ->
@@ -74,9 +86,22 @@ fun KeypadLayout(open: Boolean, read: () -> TextFieldValue, edit: (TextFieldValu
 }
 
 @Composable
-private fun PadKey(key: String, modifier: Modifier, press: (String) -> Unit) {
+private fun PadKey(key: String, modifier: Modifier, press: (String) -> Boolean) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
+    val currentPress by rememberUpdatedState(press)
+    var repeated by remember { mutableStateOf(false) }
+    if (key == "⌫") {
+        val holdDelay = LocalViewConfiguration.current.longPressTimeoutMillis
+        LaunchedEffect(pressed) {
+            repeated = false
+            if (pressed) {
+                delay(holdDelay)
+                repeated = true
+                while (currentPress(key)) delay(85L)
+            }
+        }
+    }
     val scale by animateFloatAsState(if (pressed) .91f else 1f,
         if (pressed) tween(55) else spring(dampingRatio = .52f, stiffness = 550f))
     val action = key == "C" || key == "⌫"
@@ -93,7 +118,7 @@ private fun PadKey(key: String, modifier: Modifier, press: (String) -> Unit) {
         "00" -> "Double zero"
         else -> key
     }
-    Surface(onClick = { press(key) }, interactionSource = interaction,
+    Surface(onClick = { if (!repeated) press(key) }, interactionSource = interaction,
         modifier = modifier.scale(scale), shape = RoundedCornerShape(22.dp), color = fill,
         contentColor = when {
             key == "Done" -> palette.onPrimary

@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.2.0
+
+- The custom number pad is now on by default. Your saved keyboard choice is preserved.
+- Feel a subtle tap when entering amounts. Turn it off in Settings under Number pad haptics.
+- Hold backspace to delete continuously. Release to stop.
+
 ## 1.1.0
 
 - Enable **Settings → Custom number pad** for animated keys that match your theme. The system keyboard stays on by default.

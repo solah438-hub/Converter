@@ -28,7 +28,10 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             Choice(listOf("Dark","Light","System"), p[themeKey] ?: "Dark") { model.save(themeKey, it) }
             Text("MVR decimal places")
             Choice(listOf("0","2","3","4"), (p[decimals] ?: 2).toString()) { model.save(decimals, it.toInt()) }
-            Toggle("Custom number pad", p[customKeypad] == true) { model.save(customKeypad, it) }
+            Toggle("Custom number pad", p[customKeypad] != false) { model.save(customKeypad, it) }
+            AnimatedVisibility(visible = p[customKeypad] != false) {
+                Toggle("Number pad haptics", p[keypadHaptics] != false) { model.save(keypadHaptics, it) }
+            }
             Toggle("Open keyboard on launch", p[keyboard] == true) { model.save(keyboard, it) }
         }
         Group("Exchange rate") {
@@ -42,8 +45,8 @@ fun PreferencesScreen(p: Preferences, model: ConverterModel, back: () -> Unit, u
             Button(onClick = update, modifier = Modifier.fillMaxWidth()) {
                 Text(if (stage == Stage.Available) "Update available" else "App updates")
             }
-            Text("What’s new in 1.1.0", fontWeight = FontWeight.SemiBold)
-            Text("Turn on Custom number pad for animated keys that match your theme.", color = muted)
+            Text("What’s new in 1.2.0", fontWeight = FontWeight.SemiBold)
+            Text("Hold backspace to delete continuously. Turn off Number pad haptics here to stop vibration.", color = muted)
         }
     }
 }

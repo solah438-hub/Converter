@@ -113,7 +113,7 @@ fun Converter(p: Preferences, model: ConverterModel, read: () -> TextFieldValue,
     val focus = remember { FocusRequester() }
     val host = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val custom = p[customKeypad] == true
+    val custom = p[customKeypad] != false
     var inputFocused by remember { mutableStateOf(false) }
     val padOpen = custom && inputFocused
     val manager = LocalFocusManager.current
@@ -123,7 +123,7 @@ fun Converter(p: Preferences, model: ConverterModel, read: () -> TextFieldValue,
         if (auto) { focus.requestFocus(); focused() }
         entrance.animateTo(1f, tween(300))
     }
-    KeypadLayout(padOpen, read, edit, { manager.clearFocus() }) {
+    KeypadLayout(padOpen, p[keypadHaptics] != false, read, edit, { manager.clearFocus() }) {
     BoxWithConstraints(Modifier.widthIn(max = 580.dp).fillMaxSize()) {
         val compact = padOpen || maxHeight < 500.dp
         val tiny = maxHeight < 290.dp
